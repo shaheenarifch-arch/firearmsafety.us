@@ -1,12 +1,14 @@
+# LEGACY GENERATOR (Oct 2026). Do not re-run: since Dec 2026 the pages and styles.css are edited directly
+# (light theme, United Defense Tactical removed). Re-running would overwrite the current design.
+import sys; sys.exit('build.py is retired: edit the HTML pages directly.')
 import os,json,datetime
 import pathlib; OUT=str(pathlib.Path(__file__).resolve().parent.parent)
 DOM='https://firearmsafety.us'
-UDT='https://www.awin1.com/cread.php?awinmid=128023&amp;awinaffid=3067297'
+UDT='/choose-a-class/#find-instructor'
 TODAY='2026-10-20'
-BANNERS=['4893624','4893620','4893619','4893622']
+BANNERS=[]
 def banner(i):
-    b=BANNERS[i%len(BANNERS)]
-    return f'<a class="bnr" rel="sponsored nofollow noopener" target="_blank" href="https://www.awin1.com/cread.php?s={b}&amp;v=128023&amp;q=615217&amp;r=3067297"><img src="https://www.awin1.com/cshow.php?s={b}&amp;v=128023&amp;q=615217&amp;r=3067297" alt="United Defense Tactical firearm training classes" loading="lazy" decoding="async"></a>'
+    return ''
 def IMG(pid,w=1200,h=None):
     return f'https://images.unsplash.com/photo-{pid}?auto=format&amp;fit=crop&amp;w={w}{"&amp;h="+str(h) if h else ""}&amp;q=70'
 PH={'fronds':'1621146027714-e8921770f8d0','canopy':'1699575678956-aefa714b67f0','instructor':'1788077510419-66aed12de0b7',
@@ -159,10 +161,7 @@ def write(path,html):
     d=OUT+path; os.makedirs(d,exist_ok=True); global _bi
     _bi=globals().get('_bi',-1)+1
     open(d+'index.html','w').write(html.replace('{UDT}',UDT).replace('{BANNER}',banner(_bi)))
-PARTNER=f'''<section class="partner" aria-labelledby="p-title"><div class="partner-grid"><div><h2 id="p-title">Find a class with United Defense Tactical</h2>
-<p>United Defense Tactical teaches firearms safety, shooting fundamentals and self-defense classes in Southern California, with instructors working in Los Angeles and Orange County.</p>
-<a class="btn" href="{UDT}" target="_blank" rel="sponsored nofollow noopener">See classes and dates</a>
-<p class="small">Sponsored link. If you book through it, we may earn a commission at no extra cost to you. <a href="/affiliate-disclosure/">How we work with partners</a></p></div><div>{{BANNER}}</div></div></section>'''
+PARTNER=''
 def ASIDE(points):
     li=''.join(f'<li>{p}</li>' for p in points)
     return f'<aside class="aside"><div class="card"><div class="card-h"><span>FIELD NOTES</span><span>// BRIEF</span></div><h3>Key points</h3><ol>{li}</ol></div></aside>'
@@ -244,7 +243,7 @@ POSTS=[
 <li>Complete the approved training and qualification.</li>
 <li>Pay the remaining fees and collect your license.</li></ol>
 <p>Expect the process to take weeks or months, depending on the agency.</p>
-<h2>Start with the basics</h2><p>A CCW course assumes you can already handle a firearm safely. If you are new, take a fundamentals class first, such as a <a href="{UDT}" target="_blank" rel="sponsored nofollow noopener">beginner course with United Defense Tactical</a>. You will get far more from the CCW class.</p>
+<h2>Start with the basics</h2><p>A CCW course assumes you can already handle a firearm safely. If you are new, take a fundamentals class first, such as a <a href="{UDT}">beginner course with a certified instructor</a>. You will get far more from the CCW class.</p>
 <p class="note">Requirements vary by agency and change over time. Confirm with your sheriff or police department and the '''+DOJ+'''.</p>''',
  [('How many hours of training does a California CCW need?','At least 16 hours for a first license, including live fire, and a shorter refresher course for renewal.'),('Where do I apply for a CCW in Los Angeles or Orange County?','Through your county sheriff, or your city police chief where they issue licenses (for example the LAPD for City of LA residents).')]),
 ('range-etiquette-first-visit','Range etiquette: your first visit to a shooting range','The commands, rules and habits that keep everyone safe at an indoor or outdoor range, explained for first-timers.','indoor','Range basics',
@@ -276,7 +275,7 @@ POSTS=[
 <li>If you wear prescription glasses, add over-the-glasses safety eyewear unless your lenses are impact-rated.</li></ul>
 <h2>Hearing protection and NRR</h2><p>Hearing protection is rated by its <b>Noise Reduction Rating (NRR)</b>, in decibels. Higher means more protection. Foam plugs often reach 29 to 33, and muffs around 22 to 30.</p>'''+FIG('woman','Eyes and ears on before you step onto the line.')+'''<h2>Double up indoors</h2><p>Indoor ranges trap and reflect sound, so many instructors recommend foam plugs and muffs together. Roll each plug tight and let it expand fully in your ear canal. A loose plug does very little.</p>
 <h2>Passive or electronic muffs?</h2><p>Passive muffs simply block sound. Electronic muffs let normal speech through and shut down when a shot fires, so you can still hear range commands and your instructor. If you plan to train regularly, electronic muffs are worth buying.</p>
-<p>Most beginner classes provide protection or rent it. Ask when you book, for example on the <a href="{UDT}" target="_blank" rel="sponsored nofollow noopener">United Defense Tactical class page</a>.</p>''',
+<p>Most beginner classes provide protection or rent it. Ask when you book, when you book your class.</p>''',
  [('What NRR do I need for shooting?','Use the highest NRR you can wear comfortably. Indoors, combine foam plugs with muffs.'),('Are regular sunglasses OK for shooting?','Only if they are impact-rated. Look for ANSI Z87.1+ on the frame.')]),
 ('safe-dry-practice-at-home','Safe dry practice at home: a checklist','How to practice grip, sight alignment and trigger control at home with an unloaded firearm, and the routine that keeps it safe.','coach','Practice',
  ['No ammunition in the practice room.','Check the firearm is unloaded, then check again.','Point at a safe backstop the whole time.','Say out loud when practice ends.'],
@@ -324,7 +323,7 @@ P['/choose-a-class/']=('How to choose a firearm safety class','What to compare b
 <li><b>Basic pistol or fundamentals:</b> safety plus grip, stance, sight alignment and trigger control, with supervised live fire.</li>
 <li><b>Private lesson:</b> one instructor, one student. Useful if you are nervous or want to go at your own pace.</li>
 <li><b>Self-defense courses:</b> come after the basics. They should cover awareness and the law, not only shooting.</li></ul>
-<h2>Questions to ask before you book</h2><p>Use these when you compare instructors, including the <a href="{UDT}" target="_blank" rel="sponsored nofollow noopener">United Defense Tactical class list</a>.</p><ul class="check">
+<h2>Questions to ask before you book</h2><p>Use these when you compare instructors, including the <a href="{UDT}" target="_blank" rel="sponsored nofollow noopener">instructor directories below</a>.</p><ul class="check">
 <li>Who teaches the class, and what certifications do they hold?</li>
 <li>How many students are there per instructor on the firing line?</li>
 <li>Can I rent or borrow a firearm, eye and ear protection, or do I bring my own?</li>
@@ -374,7 +373,7 @@ for p,(t,d,b) in P.items(): write(p,page(p,t+' | FirearmSafety.us',d,b,artschema
 
 legal={
 '/about/':('About FirearmSafety.us','Who runs FirearmSafety.us and how we write our guides.','<article class="article"><h1>About FirearmSafety.us</h1><p class="lede">FirearmSafety.us is an independent guide for adults who are new to firearm safety and self-defense training.</p><p>We focus on safety, choosing qualified instructors and following the law. We do not sell firearms, ammunition or accessories, and we do not publish tactical instruction. For legal requirements we link to official sources instead of interpreting them.</p><p>FirearmSafety.us is published by GetServices.ai. Questions or corrections: <a href="mailto:hello@getservices.ai">hello@getservices.ai</a>.</p></article>'),
-'/affiliate-disclosure/':('Affiliate disclosure','How FirearmSafety.us works with partners and earns commission.','<article class="article"><h1>Affiliate disclosure</h1><p class="lede">Some links on this site are affiliate links. If you book a class through them, we may earn a commission at no extra cost to you.</p><p>Our current partner is United Defense Tactical, through the Awin affiliate network. Partner links are marked as sponsored. Commission never changes our safety advice.</p></article>'),
+'/affiliate-disclosure/':('Affiliate disclosure','How FirearmSafety.us works with partners and earns commission.','<article class="article"><h1>Affiliate disclosure</h1><p class="lede">Some links on this site are affiliate links. If you book a class through them, we may earn a commission at no extra cost to you.</p><p>We currently earn from Amazon Associates and, on some pages, from retailers through affiliate networks such as Awin. Partner links are marked as sponsored. Commission never changes our safety advice.</p></article>'),
 '/privacy/':('Privacy policy','How FirearmSafety.us handles your data.','<article class="article"><h1>Privacy policy</h1><p class="lede">We collect as little as possible.</p><p>This site has no accounts or forms. It loads fonts from Google Fonts, which receives your IP address when the fonts load. When you click a partner link, the Awin network and the partner may set cookies to track the referral. See their privacy policies for details. Contact: <a href="mailto:hello@getservices.ai">hello@getservices.ai</a>.</p></article>'),
 '/terms/':('Terms of use','Terms for using FirearmSafety.us.','<article class="article"><h1>Terms of use</h1><p class="lede">FirearmSafety.us is for general education only.</p><p>It is not legal advice and is not a substitute for in-person instruction from a qualified instructor. Laws vary and change, so check current requirements with official sources. You are responsible for following the law and range rules. Content may change without notice.</p></article>'),
 }
@@ -416,5 +415,5 @@ open(OUT+'/blog/feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<r
 bots=['Googlebot','Bingbot','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','PerplexityBot','Google-Extended','Applebot','DuckDuckBot']
 open(OUT+'/robots.txt','w').write('# FirearmSafety.us: search engines and AI answer engines welcome\n'+''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots)+f'User-agent: *\nAllow: /\nDisallow: /scripts/\n\nSitemap: {DOM}/sitemap.xml\n')
 open(OUT+'/llms.txt','w').write('# FirearmSafety.us\n\n> Beginner guide to firearm safety and self-defense training in Southern California. Education only; no sales.\n\n'+''.join(f'- [{t}]({DOM}{p})\n' for p,(t,_,_) in list(P.items()))+''.join(f'- [{x[1]}]({DOM}/blog/{x[0]}/)\n' for x in POSTS))
-open(OUT+'/README.md','w').write('# firearmsafety.us\n\nStatic GitHub Pages site. Regenerate pages with the build script, or edit the HTML directly. Partner: United Defense Tactical (Awin 128023).\n')
+open(OUT+'/README.md','w').write('# firearmsafety.us\n\nStatic GitHub Pages site. Regenerate pages with the build script, or edit the HTML directly. \n')
 print('built',len(paths)+1,'pages')
