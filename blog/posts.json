@@ -88,5 +88,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.85
+  },
+  {
+    "keyword": "which frame glasses fit small faces best",
+    "title": "Which Frame Glasses Fit Small Faces Best? A Guide",
+    "description": "Which frame glasses fit small faces best? Compare eight frame styles, learn which measurements matter, and avoid common fit mistakes before you buy.",
+    "file": "which-frame-glasses-fit-small-faces-best.html",
+    "date": "2026-12-15",
+    "archetype": "best_products",
+    "archetype_confidence": 0.67,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.56
   }
 ]
