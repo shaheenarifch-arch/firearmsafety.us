@@ -190,7 +190,7 @@ guides=[('/choose-a-class/','Choose a class','What to compare between instructor
 ('/safety-storage/','Safety &amp; storage','Locking, storing and transporting firearms at home and in the car.','leaves'),
 ('/self-defense-basics/','Self-defense basics','Awareness, avoidance and de-escalation come before any tool.','path'),
 ('/la-orange-county/','LA &amp; Orange County','Training in Southern California and the state rules to know first.','bridge')]
-gl=''.join(f'<a href="{h}"><img src="{IMG(PH[im],640,360)}" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="n">GUIDE 0{i+1}</span><div class="t"><b>{t}</b><span>{d}</span></div></a>' for i,(h,t,d,im) in enumerate(guides))
+gl=''.join(f'<a href="{h}"><img src="{IMG(PH[im],640,360)}" alt="{t}" loading="lazy" decoding="async" width="640" height="360"><span class="n">GUIDE 0{i+1}</span><div class="t"><b>{t}</b><span>{d}</span></div></a>' for i,(h,t,d,im) in enumerate(guides))
 
 DOJ='<a href="https://oag.ca.gov/firearms" rel="noopener" target="_blank">California Department of Justice</a>'
 POSTS=[
@@ -296,7 +296,7 @@ POSTS=[
  [('Is dry fire practice safe?','It is safe when you follow a strict routine: no ammunition in the room, a verified unloaded firearm, a safe backstop and a clear end to the session.'),('How long should dry practice sessions be?','Short, around 10 to 15 minutes, while your focus is sharp.')]),
 ]
 def post_card(slug,t,d,img,tag):
-    return f'<a class="post-card" href="/blog/{slug}/"><img src="{IMG(PH[img],640,360)}" alt="" loading="lazy" decoding="async" width="640" height="360"><div class="t"><span class="meta">{tag} // {TODAY}</span><b>{t}</b><span>{d}</span></div></a>'
+    return f'<a class="post-card" href="/blog/{slug}/"><img src="{IMG(PH[img],640,360)}" alt="{t}" loading="lazy" decoding="async" width="640" height="360"><div class="t"><span class="meta">{tag} // {TODAY}</span><b>{t}</b><span>{d}</span></div></a>'
 
 latest=''.join(post_card(s,t,d,im,tag) for s,t,d,im,tag,*_ in POSTS[:3])
 hq=[('Do I need experience to take a firearm safety class?','No. Beginner classes assume no experience. They start with the safety rules and how a firearm works before any live fire.'),
